@@ -18,7 +18,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "trayectoria.html", "caso-agente.html", "styles.css", "app.js", "favicon.svg", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml"]
-FOLDERS = ["assets", "data", "blog"]
+FOLDERS = ["assets", "data", "blog", "biblioteca"]
 PRIVATE = re.compile(r"(^|/)(_[^/]*|LEEME\.md|aprobadas\.txt|\.DS_Store)$")
 IMAGE_SUFFIXES = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif"}
 PERSONAL = [r"[\w.+-]+@[\w-]+\.[\w.]+", r"\+?593[\s-]?9\d[\s-]?\d{3}[\s-]?\d{4}", r"\b09\d{8}\b"]

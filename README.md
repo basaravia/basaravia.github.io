@@ -7,6 +7,7 @@ Static bilingual (Spanish/English) portfolio for `https://aisaravia.online/`.
 - `index.html` — home: featured case, track record summary, lab, talks, notes, toolkit.
 - `caso-agente.html` — case study of the generative AI agent.
 - `trayectoria.html` — experience, recognition, publications, education, certifications, community.
+- `biblioteca/` — “Mi biblioteca 2026”: 3D room with twelve books. Texts and the LinkedIn post link live in `biblioteca/libros.js`.
 - `blog/` — notes. Copy `blog/_plantilla.html` to `blog/<slug>.html` and list it in `data/contenido.js`.
 
 ## Content
