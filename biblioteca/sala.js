@@ -143,7 +143,7 @@ const NB=[...$('nav').children].slice(0,4);
 const C0=3.7,PASO=1,MED=C0+10*PASO,TAR=MED+4.2;let zf=-1;
 const RU=[[0,1.6,1.0,.02],[.5,1.5,-.9,.0],[.76,1.42,-2.9,0],[.76,1.42,-4.5,0],[.2,1.62,-5.1,.05],[0,1.72,-5.25,.085]];
 const ruta=p=>{const q=p*(RU.length-1),i=Math.min(RU.length-2,Math.floor(q)),f=q-i,g=k=>RU[Math.max(0,Math.min(RU.length-1,k))],h=c=>{const a=g(i-1)[c],b=g(i)[c],d=g(i+1)[c],e=g(i+2)[c];return .5*(2*b+(d-a)*f+(2*a-5*b+4*d-e)*f*f+(3*b-a-3*d+e)*f*f*f)};return{x:h(0),y:h(1),z:h(2),yaw:0,pit:h(3)}};
-async function quemar(){if(!extra||modo==='fiesta')return;$('p13').hidden=true;$('fin').hidden=true;FL=0;G.classList.add('dentro');modo='juego';bahia=-1;NB.forEach(b=>b.removeAttribute('aria-current'));await ir({x:0,y:1.6,z:1.15,yaw:0,pit:.02});modo='fiesta';zf=2.7;$('feliz').textContent='';G.classList.add('fiesta');$('saltar').hidden=false}
+async function quemar(){if(!extra||modo==='fiesta')return;BIB.medir('ano-viejo');$('p13').hidden=true;$('fin').hidden=true;FL=0;G.classList.add('dentro');modo='juego';bahia=-1;NB.forEach(b=>b.removeAttribute('aria-current'));await ir({x:0,y:1.6,z:1.15,yaw:0,pit:.02});modo='fiesta';zf=2.7;$('feliz').textContent='';G.classList.add('fiesta');$('saltar').hidden=false}
 function volver(){$('velo').classList.add('si');setTimeout(()=>{zf=-1;modo='juego';G.classList.remove('fiesta');$('fin').hidden=true;$('saltar').hidden=true;$('feliz').className='';const c=$('mg');c.getContext('2d').clearRect(0,0,c.width,c.height);poner(vistaAtril());aBahia(0);$('velo').classList.remove('si')},380)}
 $('p13f').hidden=!extra;$('p13f').onclick=()=>quemar();$('saltar').onclick=$('finx').onclick=volver;$('finr').onclick=()=>{$('fin').hidden=true;$('saltar').hidden=false;$('feliz').className='';$('feliz').textContent='';zf=C0-.6};
 function noche(dt){zf+=dt;const z=zf;poner(ruta(io(cl((z-2.7)/2.1))));const an=W/H<.62?.86:1;extra.sala(99,z<4.2);uF.value=0;extra.fiesta(reloj+6,z,C0,PASO,an);
@@ -173,7 +173,7 @@ function volar(dt){if(!guia||quieto)return;const t=reloj,ini=ave.e<3.6;ave.e=mod
 function cuenta(){const n=vistos.size;$('n').textContent=n;LIBROS.forEach((l,i)=>{const s=vistos.has(l.id);marcas[i].visible=s;NB[i/3|0].querySelectorAll('b')[i%3].className=s?'si':''})}
 const ir=(v,ms)=>new Promise(ok=>{const a={...P},d=Math.hypot(v.x-a.x,v.z-a.z),g=Math.abs(angulo(a.yaw,v.yaw)-a.yaw);if(viaje)viaje.ok();if(quieto||d+g<.02){poner(v);viaje=null;return ok()}viaje={a,b:v,t:0,ms:ms||Math.min(1900,520+d*330+g*330),paso:Math.max(2,Math.round(d*2.4)),ok}});
 const aBahia=k=>{bahia=k;NB.forEach((b,j)=>b.toggleAttribute('aria-current',j===k));return ir(vista(k))};
-async function entrar(k=0){if(modo!=='portada')return;modo='juego';G.classList.add('dentro');if(quieto)FL=0;await aBahia(k);while(FL>0)await new Promise(r=>setTimeout(r,60))}
+async function entrar(k=0){if(modo!=='portada')return;BIB.medir('sala');modo='juego';G.classList.add('dentro');if(quieto)FL=0;await aBahia(k);while(FL>0)await new Promise(r=>setTimeout(r,60))}
 const zona=()=>{const a=W/H;if(a<1){const b=$('tit').offsetHeight+Math.max(28,H*.06)+22;return[-.95,.95,1-2*76/H,-1+2*b/H]}return[-.02,.94,.78,-.86]};
 BIB.rectOf=rect;BIB.antes=async i=>{const k=i/3|0,v=vista(k);if(modo==='portada')await entrar(k);else if(Math.hypot(P.x-v.x,P.z-v.z)>.25||Math.abs(angulo(P.yaw,v.yaw)-P.yaw)>.12)await aBahia(k)};
 BIB.fuera=(i,s)=>{mallas[i].visible=!s;extra?.sombras()};
