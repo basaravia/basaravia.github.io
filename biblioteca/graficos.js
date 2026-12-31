@@ -28,7 +28,7 @@ window.GRAF={
  idea(l){const f=FRASE[l.id],i=f?l.idea.indexOf(f):-1;return i<0?l.idea:l.idea.slice(0,i)+'<mark>'+l.idea.slice(i,i+f.length)+'</mark>'+l.idea.slice(i+f.length)},
  hay:id=>IDS.includes(id),
  // caja lógica: 0..510 x -26..190
- dibujar(cv,id,p,s){const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2.5);if(!w)return;const W=Math.round(w*d),He=Math.round(w*d*216/520);if(cv.width!==W){cv.width=W;cv.height=He}x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,He);x.setTransform(W/520,0,0,W/520,6*W/520,26*W/520);D[IDS.indexOf(id)](p,s)},
+ dibujar(cv,id,p,s){const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2.5);if(!w)return;const W=Math.round(w*d),He=Math.round(w*d*216/520);if(cv.width!==W){cv.width=W;cv.height=He}x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,He);x.globalAlpha=1;x.setLineDash([]);x.setTransform(W/520,0,0,W/520,6*W/520,26*W/520);D[IDS.indexOf(id)](p,s)},
  // c: número en curso de la cuenta (0 = 10), z: segundos desde la medianoche, [X,Y,r]: centro y radio del anillo
  fiesta(cv,c,z,X,Y,r){const W=cv.clientWidth,He=cv.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(He*d)){cv.width=Math.round(W*d);cv.height=Math.round(He*d)}x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,He);const u=r/254;
   if(c>-.35&&c<10){const i=Math.max(0,Math.min(9,Math.floor(c))),f=c-i;x.save();x.globalAlpha=cl((c+.35)*3);

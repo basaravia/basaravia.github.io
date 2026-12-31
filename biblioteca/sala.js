@@ -151,11 +151,12 @@ function noche(dt){zf+=dt;const z=zf;poner(ruta(io(cl((z-2.7)/2.1))));const an=W
  const f=$('feliz');if(z>MED&&!f.classList.contains('si')&&$('fin').hidden&&z<TAR){f.textContent='¡Feliz año!';f.classList.add('si')}if(z>TAR&&$('fin').hidden&&f.classList.contains('si')){f.className='';$('fin').hidden=false;$('saltar').hidden=true;$('finx').focus({preventScroll:true})}}
 /* ---------- El colibrí te guía ---------- */
 const sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pul=(t,c,a)=>Math.exp(-(((t-c)/a)**2));
-const ave={x:-300,y:300,s:120,g:-.4,vx:0,vy:0,e:0,toque:-9,i:-1,sm:0};
+const ave={x:-300,y:300,s:120,g:-.4,vx:0,vy:0,e:0,toque:-9,i:-1,sm:0,on:0};
 function destino(){const k=Math.min(W,H*.8),T0=Math.max(92,Math.min(185,k*.27)),e=BIB.estado();
  if(e&&e.i>=0){if(e.O<.02&&!e.on){const r=$('vol').getBoundingClientRect();if(ave.i!==e.i){ave.i=e.i;ave.toque=reloj}return[r.right+T0*.3,r.top+r.height*.4,T0*.95,-2.75,16]}
   if(e.O<.52){const b=$('cover').getBoundingClientRect(),a=e.O<.27;return[(a?b.right:b.left)+T0*.4,b.top+b.height*.62,T0,-2.3,22]}
-  const c=$('gr')?.getBoundingClientRect(),p=$('block').getBoundingClientRect(),m=W<900,y=c?Math.max(p.top+60,Math.min(p.bottom-40,c.top+c.height*.5)):p.bottom-90;return[p.right+(m?-T0*.02:T0*.34),y,T0*(m?.86:1),-2.35,5]}
+  if(!e.on)ave.on=reloj; // al rato de abrir, el colibrí baja a señalar los enlaces
+  const c=$('gr')?.getBoundingClientRect(),p=$('block').getBoundingClientRect(),m=W<900,l=!m&&e.on&&reloj-ave.on>3.2&&document.querySelector('.page .lks')?.getBoundingClientRect(),y=l?l.top+l.height*.4:c?Math.max(p.top+60,Math.min(p.bottom-40,c.top+c.height*.5)):p.bottom-90;return[p.right+(m?-T0*.02:T0*.34),y,T0*(m?.86:1),-2.35,5]}
  ave.i=-1;
  if(modo==='fiesta'){const z=zf-MED;return z<0?[W*.5+Math.min(W*.4,H*.3),H*.66,T0,-2.45,3]:z<TAR-MED?[W*.5+Math.cos(z*1.5)*Math.min(W*.36,H*.34),H*.36+Math.sin(z*3)*H*.06,T0,-1.6-Math.cos(z*1.5)*.9,4]:[W*.5+Math.min(W*.4,H*.36),H*.5,T0*.9,-2.5,3]}
  if(modo==='portada'){const[a,b,c,d]=zona(),cx=((a+b)/2+1)*W/2,cy=(1-(c+d)/2)*H/2,q=Math.min((b-a)*W/2,(c-d)*H/2);if(ave.e<3.05)return[cx,cy,Math.min(330,q*.62),-.42,ave.e<1?5:9];return[(b+1)*W/2-T0*.35,(1-c)*H/2+T0*.45,T0,-2.35,2.6]}
